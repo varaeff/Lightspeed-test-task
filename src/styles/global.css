@@ -1,0 +1,27 @@
+.center {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin: 0;
+}
+
+.padding {
+  padding: 1rem;
+}
+
+.button-default {
+  padding: 0.5rem 1rem;
+  background-color: #edf0f3;
+  color: rgb(0, 0, 0);
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+.button-default:hover {
+  background-color: #d4d7db;
+}
+
+.button-default:active {
+  background-color: #b0b3b8;
+}
