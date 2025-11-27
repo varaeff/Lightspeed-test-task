@@ -1,18 +1,12 @@
-<template>
-  <div class="card center" @mousemove="handleMouseMove" @mouseleave="handleMouseLeave">
-    <div class="card__content" ref="cardContentRef">
-      <div class="card__gloss" ref="glossRef"></div>
-      <img class="card__image" :src="props.pic" />
-    </div>
-  </div>
-</template>
-
 <script setup lang="ts">
 import { onMounted, ref } from 'vue'
+import { generateGradient } from '@/utils'
 
 const props = defineProps({
   pic: String,
 })
+
+const finalSrc = ref('')
 
 const cardContentRef = ref<HTMLElement | null>(null)
 const glossRef = ref<HTMLElement | null>(null)
@@ -60,6 +54,8 @@ const handleMouseLeave = () => {
 }
 
 onMounted(() => {
+  finalSrc.value = props.pic && props.pic !== '' ? props.pic : generateGradient(200, 100)
+
   if (glossRef.value) {
     requestAnimationFrame(() => {
       glossRef.value!.classList.add('card__gloss--animatable')
@@ -67,6 +63,15 @@ onMounted(() => {
   }
 })
 </script>
+
+<template>
+  <div class="card center" @mousemove="handleMouseMove" @mouseleave="handleMouseLeave">
+    <div class="card__content" ref="cardContentRef">
+      <div class="card__gloss" ref="glossRef"></div>
+      <img class="card__image" :src="finalSrc" />
+    </div>
+  </div>
+</template>
 
 <style scoped>
 * {

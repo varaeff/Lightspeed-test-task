@@ -1,8 +1,8 @@
 <script setup lang="ts">
-import { AlertComponent, LoaderComponent, ProductList } from '@/components'
-import { loadData } from '@/api'
-import { onMounted, reactive, ref } from 'vue'
-import type { EcwidProduct } from '@/types'
+import { AlertComponent, LoaderComponent, ProductList, CategoriesList } from '@/components'
+import { onMounted, reactive, ref, watch } from 'vue'
+import type { EcwidProduct, EcwidCategory } from '@/types'
+import loaderController from '@/utils/loaderController'
 
 const status = reactive({
   isLoading: false,
@@ -10,37 +10,35 @@ const status = reactive({
 })
 
 const products = ref<EcwidProduct[]>([])
+const categories = ref<EcwidCategory[]>([])
 const errorMsg = ref('')
 
-const loadProductsData = async () => {
-  status.isLoading = true
-  const workData = await loadData()
-  if (workData[1]) {
-    status.isLoading = false
-    status.isLoadingFailed = true
-
-    if (workData[1] instanceof Error) {
-      errorMsg.value = workData[1].message
-    } else {
-      errorMsg.value = String(workData[1])
-    }
-
-    return []
-  }
-
-  status.isLoading = false
-  const products = workData[0] as EcwidProduct[]
-
-  return products
+async function initializeProducts() {
+  const { output: loadedProducts, errorMsg: loadedError } = await loaderController(true)
+  products.value = loadedProducts as EcwidProduct[]
+  errorMsg.value = loadedError
 }
 
-async function initializeProducts() {
-  products.value = await loadProductsData()
+async function initializeCategories() {
+  const { output: loadedCategories, errorMsg: loadedError } = await loaderController(false)
+  categories.value = loadedCategories as EcwidCategory[]
+  errorMsg.value = loadedError
 }
 
 onMounted(async () => {
+  status.isLoading = true
   await initializeProducts()
+  await initializeCategories()
+  status.isLoading = false
+  console.log(products.value)
 })
+
+watch(
+  () => errorMsg.value,
+  (newVal) => {
+    status.isLoadingFailed = newVal !== ''
+  },
+)
 </script>
 
 <template>
@@ -55,6 +53,9 @@ onMounted(async () => {
       :btn-function="initializeProducts"
     />
 
-    <ProductList :products="products" v-else></ProductList>
+    <div v-else>
+      <CategoriesList :categories="categories" />
+      <ProductList :products="products" />
+    </div>
   </div>
 </template>

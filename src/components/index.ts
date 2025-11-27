@@ -7,15 +7,17 @@ import CartComponent from './CartComponent.vue'
 import ProductDescription from './ProductDescription.vue'
 import BigImage from './BigImage.vue'
 import CartItem from './CartItem.vue'
+import CategoriesList from './CategoriesList.vue'
 
 export {
   AlertComponent,
+  BigImage,
+  CartComponent,
+  CartItem,
+  CategoriesList,
+  ImageCard,
   LoaderComponent,
   ProductCard,
-  ProductList,
-  ImageCard,
-  CartComponent,
   ProductDescription,
-  BigImage,
-  CartItem,
+  ProductList,
 }

@@ -22,25 +22,33 @@ const addToCart = () => {
 </script>
 
 <template>
-  <ImageCard :pic="product.hdThumbnailUrl" @click="goToProduct" />
-  <div class="description">
-    <div>{{ product.defaultDisplayedPriceFormatted }}</div>
-    <div>
-      {{ removeSample(product.name) }}
-    </div>
-    <div>
-      <button class="button-default" @click="addToCart">Add to cart</button>
+  <div class="product-card">
+    <ImageCard :pic="product.hdThumbnailUrl" @click="goToProduct" />
+
+    <div class="description">
+      <div>{{ product.defaultDisplayedPriceFormatted }}</div>
+      <div>{{ removeSample(product.name) }}</div>
+      <div class="button-wrapper">
+        <button class="button-default" @click="addToCart">Add to cart</button>
+      </div>
     </div>
   </div>
 </template>
 
 <style scoped>
-.description {
-  padding: 0.5rem;
+.product-card {
   display: flex;
   flex-direction: column;
-  gap: 0.5rem;
-  font-size: 1rem;
-  line-height: 1rem;
+  height: 100%;
+}
+
+.description {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.button-wrapper {
+  margin-top: auto;
 }
 </style>

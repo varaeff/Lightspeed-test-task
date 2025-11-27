@@ -25,3 +25,13 @@
 .button-default:active {
   background-color: #b0b3b8;
 }
+
+.items_list {
+  list-style: none;
+  display: grid;
+  padding: 1rem;
+  gap: 1rem;
+  margin: 0;
+  grid-template-columns: repeat(auto-fit, 250px);
+  justify-content: center;
+}

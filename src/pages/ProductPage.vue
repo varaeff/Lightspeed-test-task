@@ -1,9 +1,9 @@
 <script setup lang="ts">
 import type { EcwidProduct } from '@/types'
-import { onMounted, ref, reactive } from 'vue'
+import { onMounted, ref, reactive, watch } from 'vue'
 import { useRoute } from 'vue-router'
-import { loadData } from '@/api'
 import { AlertComponent, LoaderComponent, ProductDescription } from '@/components'
+import loaderController from '@/utils/loaderController'
 
 const route = useRoute()
 
@@ -16,35 +16,24 @@ const product = ref<EcwidProduct | undefined>()
 const errorMsg = ref('')
 const productId = route.params.id as string
 
-const loadProductsData = async () => {
-  status.isLoading = true
-  const workData = await loadData(productId)
-  if (workData[1]) {
-    status.isLoading = false
-    status.isLoadingFailed = true
-
-    if (workData[1] instanceof Error) {
-      errorMsg.value = workData[1].message
-    } else {
-      errorMsg.value = String(workData[1])
-    }
-
-    return undefined
-  }
-
-  status.isLoading = false
-  const product = workData[0] as EcwidProduct
-
-  return product
-}
-
 async function initializeProducts() {
-  product.value = await loadProductsData()
+  const { output: loadedProducts, errorMsg: loadedError } = await loaderController(true, productId)
+  product.value = loadedProducts as EcwidProduct
+  errorMsg.value = loadedError
 }
 
 onMounted(async () => {
+  status.isLoading = true
   await initializeProducts()
+  status.isLoading = false
 })
+
+watch(
+  () => errorMsg.value,
+  (newVal) => {
+    status.isLoadingFailed = newVal !== ''
+  },
+)
 </script>
 
 <template>
@@ -52,6 +41,7 @@ onMounted(async () => {
     <LoaderComponent v-if="status.isLoading" />
     <AlertComponent
       v-else-if="status.isLoadingFailed"
+      :alert="true"
       :title="'Loading error'"
       :text="errorMsg"
       :btn-text="'Try to reload'"

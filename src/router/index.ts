@@ -9,11 +9,6 @@ const router = createRouter({
       component: () => import('@/pages/MainPage.vue'),
     },
     {
-      path: '/category/:id',
-      name: 'categoryPage',
-      component: () => import('@/pages/CategoryPage.vue'),
-    },
-    {
       path: '/product/:id',
       name: 'productPage',
       component: () => import('@/pages/ProductPage.vue'),

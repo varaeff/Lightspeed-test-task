@@ -1,8 +1,12 @@
-import type { EcwidProduct } from '@/types'
+import type { EcwidProduct, EcwidCategory } from '@/types'
 
-async function loadData(id: string = ''): Promise<[EcwidProduct | EcwidProduct[], unknown]> {
+async function loadData(
+  productQuery: boolean,
+  id: string,
+): Promise<[EcwidProduct | EcwidProduct[] | EcwidCategory | EcwidCategory[], unknown]> {
   try {
-    const baseUrl = `https://app.ecwid.com/api/v3/${import.meta.env.VITE_STORE_ID}/products`
+    const queryType = productQuery ? 'products' : 'categories'
+    const baseUrl = `https://app.ecwid.com/api/v3/${import.meta.env.VITE_STORE_ID}/${queryType}`
     const url = id ? `${baseUrl}/${id}` : baseUrl
 
     const response = await fetch(url, {
