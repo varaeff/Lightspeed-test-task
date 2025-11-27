@@ -1,12 +1,10 @@
 <script setup lang="ts">
 import type { EcwidProduct } from '@/types'
-import { useCartStore } from '@/stores/cartStore'
 import { onMounted, ref, reactive } from 'vue'
 import { useRoute } from 'vue-router'
 import { loadData } from '@/api'
-import { AlertComponent, LoaderComponent } from '@/components'
+import { AlertComponent, LoaderComponent, ProductDescription } from '@/components'
 
-const cartStore = useCartStore()
 const route = useRoute()
 
 const status = reactive({
@@ -44,13 +42,8 @@ async function initializeProducts() {
   product.value = await loadProductsData()
 }
 
-const addToCart = () => {
-  if (product.value) cartStore.addToCart(product.value)
-}
-
 onMounted(async () => {
   await initializeProducts()
-  console.log(product.value)
 })
 </script>
 
@@ -64,9 +57,6 @@ onMounted(async () => {
       :btn-text="'Try to reload'"
       :btn-function="initializeProducts"
     />
-    <div v-else>
-      <div>{{ product?.id }}</div>
-      <button class="button-default" @click="addToCart">Add to cart</button>
-    </div>
+    <ProductDescription :product="product" v-else />
   </div>
 </template>

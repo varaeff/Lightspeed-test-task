@@ -1,7 +1,9 @@
 <script setup lang="ts">
 import { CircleAlert } from 'lucide-vue-next'
+import { PartyPopper } from 'lucide-vue-next'
 
 const props = defineProps({
+  alert: Boolean,
   title: String,
   text: String,
   btnText: String,
@@ -17,8 +19,9 @@ const handleClick = () => {
 
 <template>
   <div class="center">
-    <div class="alert-component">
-      <CircleAlert class="alert-icon" />
+    <div class="alert-component" :class="{ party: !alert }">
+      <CircleAlert v-if="alert" class="alert-icon" />
+      <PartyPopper v-else class="alert-icon party-icon" />
       <div class="alert-content">
         <div>{{ title }}</div>
         <div>{{ text }}</div>
@@ -43,10 +46,18 @@ const handleClick = () => {
   border-radius: 0.5rem;
 }
 
+.party {
+  box-shadow: #52c41a 0px 0px 10px 0px;
+}
+
 .alert-icon {
   width: 3rem;
   height: 3rem;
   color: #ff4d4f;
+}
+
+.party-icon {
+  color: #52c41a;
 }
 
 .alert-content {

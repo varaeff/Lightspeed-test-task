@@ -2,6 +2,7 @@
 import { ImageCard } from '@/components'
 import { useRouter } from 'vue-router'
 import { useCartStore } from '@/stores/cartStore'
+import { removeSample } from '@/utils'
 import type { EcwidProduct } from '@/types'
 
 const props = defineProps<{
@@ -25,7 +26,7 @@ const addToCart = () => {
   <div class="description">
     <div>{{ product.defaultDisplayedPriceFormatted }}</div>
     <div>
-      {{ product.name?.replace(/^SAMPLE\.\s*/, '') }}
+      {{ removeSample(product.name) }}
     </div>
     <div>
       <button class="button-default" @click="addToCart">Add to cart</button>

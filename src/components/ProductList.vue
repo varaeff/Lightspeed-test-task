@@ -18,7 +18,6 @@ const props = defineProps<{
 
 <style scoped>
 .products_list {
-  width: 100%;
   list-style: none;
   display: grid;
   padding: 1rem;

@@ -48,6 +48,7 @@ onMounted(async () => {
     <LoaderComponent v-if="status.isLoading" />
     <AlertComponent
       v-else-if="status.isLoadingFailed"
+      :alert="true"
       :title="'Loading error'"
       :text="errorMsg"
       :btn-text="'Try to reload'"

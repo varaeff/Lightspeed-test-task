@@ -55,7 +55,7 @@ export interface EcwidProduct {
   name: string
   nameYourPriceEnabled: boolean
   options: object[]
-  originalImage: object
+  originalImage: { url: string; width: number; height: number }
   originalImageUrl: string
   price: number
   priceInProductList: number
