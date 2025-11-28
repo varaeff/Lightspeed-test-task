@@ -4,6 +4,7 @@ import { removeSample } from '@/utils'
 import { useCartStore } from '@/stores/cartStore'
 import { Plus, Minus } from 'lucide-vue-next'
 import { computed } from 'vue'
+import { useRouter } from 'vue-router'
 
 const props = defineProps<{
   item: {
@@ -13,6 +14,7 @@ const props = defineProps<{
 }>()
 
 const cartStore = useCartStore()
+const router = useRouter()
 
 const handleRemove = () => {
   cartStore.removeAllFromCart(props.item.product.id)
@@ -26,6 +28,10 @@ const handleReduce = () => {
   cartStore.removeFromCart(props.item.product.id)
 }
 
+const goToProduct = () => {
+  router.push({ name: 'productPage', params: { id: String(props.item.product.id) } })
+}
+
 const price = computed(() => {
   return (props.item.product.price * props.item.count).toFixed(2)
 })
@@ -37,7 +43,12 @@ const currency = computed(() => {
 
 <template>
   <div class="cart-item">
-    <img class="thumbnail" :src="item.product.smallThumbnailUrl" :alt="item.product.name" />
+    <img
+      class="thumbnail"
+      :src="item.product.smallThumbnailUrl"
+      :alt="item.product.name"
+      @click="goToProduct"
+    />
     <div class="item-info">
       <h2 class="item-name">{{ removeSample(item.product.name) }}</h2>
       <div class="item-quantity">
@@ -72,6 +83,7 @@ const currency = computed(() => {
   height: 9rem;
   margin-right: 1rem;
   margin-bottom: 1rem;
+  cursor: pointer;
 }
 
 .button-default {
